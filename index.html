@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Gieo Quẻ Xuân 2026 – Năm Bính Ngọ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Be Vietnam Pro', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ====== GATE SCREEN ====== -->
+  <section id="gate" class="screen">
+    <div class="gate-title">Gieo Quẻ Xuân</div>
+    <div class="gate-subtitle">Năm Bính Ngọ 2026</div>
+    <div class="gate-tap">Chạm để bắt đầu</div>
+  </section>
+
+  <!-- ====== INTRO SCREEN ====== -->
+  <section id="intro" class="screen hidden">
+    <canvas id="intro-canvas"></canvas>
+    <div class="intro-text" id="intro-text1"></div>
+    <div class="intro-text" id="intro-text2">Năm Bính Ngọ – Hành Hỏa</div>
+    <div id="intro-horse">
+      <svg viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#FFD700" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Back / spine -->
+          <path d="M65,120 C105,106 165,102 215,108 C235,112 250,118 258,124" />
+          <!-- Belly -->
+          <path d="M108,148 C148,162 208,158 248,144" />
+          <!-- Chest -->
+          <path d="M258,124 C263,130 263,137 258,142" />
+          <!-- Rump -->
+          <path d="M65,120 C58,126 55,134 60,140 C66,147 84,150 108,148" />
+          <!-- Neck -->
+          <path d="M258,124 C264,106 274,84 284,68" />
+          <!-- Head -->
+          <path d="M284,68 C290,58 298,52 302,56 C305,60 300,68 292,72 C287,74 280,76 275,78" />
+          <!-- Ear -->
+          <path d="M292,50 C294,42 298,36 296,42 C295,46 292,50 290,52" />
+          <!-- Eye -->
+          <circle cx="294" cy="60" r="2.5" fill="#FFD700" />
+          <!-- Jaw / throat -->
+          <path d="M275,78 C271,84 265,95 261,106 C258,114 256,122 256,130" />
+          <!-- Front leg 1 (forward) -->
+          <path d="M252,142 L268,218" />
+          <path d="M266,218 L272,218" />
+          <!-- Front leg 2 -->
+          <path d="M240,150 L234,218" />
+          <path d="M232,218 L238,218" />
+          <!-- Back leg 1 -->
+          <path d="M115,148 L104,218" />
+          <path d="M102,218 L108,218" />
+          <!-- Back leg 2 (extended back) -->
+          <path d="M88,144 L70,218" />
+          <path d="M68,218 L74,218" />
+          <!-- Tail -->
+          <path d="M58,118 C44,108 28,98 22,106 C18,114 28,120 42,116 C52,113 58,116 60,122" />
+          <!-- Mane -->
+          <path d="M282,64 C272,78 264,96 260,112" opacity="0.6" />
+          <path d="M278,68 C268,84 260,102 256,118" opacity="0.6" />
+          <path d="M274,72 C264,88 256,106 252,122" opacity="0.45" />
+        </g>
+      </svg>
+    </div>
+    <div id="intro-flash"></div>
+    <button id="skip-intro">Bỏ qua ▸</button>
+  </section>
+
+  <!-- ====== HOME BACKGROUND (separate layer) ====== -->
+  <div class="home-bg" id="home-bg"></div>
+
+  <!-- ====== PARTICLE CANVAS (background) ====== -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- ====== CONFETTI CANVAS (foreground overlay) ====== -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ====== HOME SCREEN ====== -->
+  <section id="home" class="screen hidden">
+    <div id="home-title">
+      <h1>Gieo Quẻ Xuân</h1>
+      <p>Bính Ngọ 2026 · Hành Hỏa</p>
+    </div>
+    <div id="ritual-area">
+      <div class="ritual-container">
+        <button id="ritual-btn" class="sacred-btn sacred-btn-primary idle-pulse">
+          <span class="sacred-btn-title">Gieo Quẻ</span>
+          <!-- <span class="sacred-btn-sub">chạm để bắt đầu</span> -->
+        </button>
+        <button id="wish-btn" class="sacred-btn sacred-btn-secondary">
+          <span class="sacred-btn-label">Nhận Lời Chúc</span>
+        </button>
+      </div>
+    </div>
+    <div id="home-footer">
+      <button id="history-btn">Lịch sử gieo quẻ</button>
+    </div>
+  </section>
+
+  <!-- ====== FORTUNE MODAL ====== -->
+  <div id="fortune-modal" class="hidden">
+    <div id="fortune-backdrop"></div>
+    <div id="fortune-card">
+      <div id="fc-level" class="fortune-label-small"></div>
+      <!-- Badge removed as Level is now the header -->
+      <div id="fc-name" class="fortune-name"></div>
+
+      <!-- Main Message Box (Quote style) -->
+      <div class="fortune-message-box">
+        <div id="fc-message-content"></div>
+      </div>
+
+      <!-- Advice Section -->
+      <div class="fortune-advice-section">
+        <div id="fc-advice-content" class="fortune-advice-text"></div>
+      </div>
+
+      <div id="fc-lucky" class="fortune-lucky"></div>
+      <button id="close-fortune">Đóng lại</button>
+    </div>
+  </div>
+
+  <!-- ====== HISTORY MODAL ====== -->
+  <div id="history-modal" class="hidden">
+    <div id="history-backdrop"></div>
+    <div id="history-panel">
+      <div class="history-handle"></div>
+      <div class="history-title">Lịch Sử Gieo Quẻ</div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- ====== WISH MODAL ====== -->
+  <div id="wish-modal" class="hidden">
+    <div id="wish-backdrop"></div>
+    <div id="wish-card">
+      <div class="wish-title">Lời Chúc Đầu Năm</div>
+      <div id="wish-content" class="wish-content"></div>
+      <button id="close-wish">Đóng lại</button>
+    </div>
+  </div>
+
+  <!-- ====== SOUND TOGGLE ====== -->
+  <button id="sound-toggle" class="hidden">
+    <svg id="sound-icon-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+    </svg>
+    <svg id="sound-icon-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    </svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
